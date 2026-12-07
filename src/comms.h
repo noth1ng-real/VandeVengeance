@@ -1,0 +1,13 @@
+#include <windows.h>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <sstream>
+#include <json.h>
+#include <winhttp.h>
+
+#pragma comment(lib, "winhttp.lib")
+
+std::string txt2json(wchar_t* txtPath);
+bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& j, bool useHttps = true);
