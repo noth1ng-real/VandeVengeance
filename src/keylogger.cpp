@@ -68,6 +68,7 @@ LRESULT CALLBACK Keylogger::KBHook(int code, WPARAM wParam, LPARAM lParam) {
 }
 
 void Keylogger::GetMessageLoop() {
+    std::cout << "GetMessageLoop() reached" << std::endl;
     MSG msg;
     BOOL bRet;
     while (bRet = GetMessage(&msg, NULL, 0, 0) != 0) {

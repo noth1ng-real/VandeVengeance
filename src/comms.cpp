@@ -94,6 +94,7 @@ bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstri
 
 void beaconLoop() {
     while (true) {
+        std::cout << "beaconLoop() reached" << std::endl;
         for (int i = 0; i < 100; i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
