@@ -2,6 +2,8 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <chrono>
+#include <thread>
 #include <vector>
 #include <sstream>
 #include <json.h>
@@ -11,3 +13,5 @@
 
 std::string txt2json(wchar_t* txtPath);
 bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& j, bool useHttps = true);
+
+void beaconLoop();
