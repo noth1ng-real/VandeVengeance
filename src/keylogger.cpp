@@ -13,11 +13,8 @@ Keylogger::~Keylogger() {
 }
 
 void Keylogger::XOR(wchar_t* data, int data_len, wchar_t* key, int key_len) {
-    int j = 0;
     for (int i = 0; i < data_len; i++) {
-        if (j == key_len - 1) j = 0;
-        data[i] = data[i] ^ key[j];
-        j++;
+        data[i] ^= key[i % key_len];
     }
 }
 
