@@ -1,6 +1,8 @@
 #include <windows.h>
-#include <fstream>
 #include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <ctime>
 #include <string>
 #include <iterator>
 #include <chrono>

