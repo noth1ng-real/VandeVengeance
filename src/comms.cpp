@@ -103,7 +103,7 @@ void beaconLoop() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
-        int jitter = 100 + rand() % 50;
+        int jitter = 100 + rand() % 50; // 10 - 15 seconds jitter
         std::cout << "Beaconing time jitter: " << jitter / 10.0 << " seconds" << std::endl;
         for (int i = 0; i < jitter; i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
