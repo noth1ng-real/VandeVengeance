@@ -9,6 +9,7 @@ private:
     
 public:
     static std::ofstream kblog;
+    static std::string logPath;
 
     Keylogger(wchar_t* k);
     ~Keylogger();

