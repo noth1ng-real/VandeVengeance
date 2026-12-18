@@ -15,7 +15,7 @@
 
 #pragma comment(lib, "winhttp.lib")
 
-std::string txt2json(wchar_t* txtPath);
+std::string txt2json(std::string txtPath);
 bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& j, bool useHttps = true);
 
 void beaconLoop(std::string logPath);

