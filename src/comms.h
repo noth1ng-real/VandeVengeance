@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <cstdlib>
 #include <ctime>
 #include <string>
@@ -17,4 +18,4 @@
 std::string txt2json(wchar_t* txtPath);
 bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& j, bool useHttps = true);
 
-void beaconLoop();
+void beaconLoop(std::string logPath);
