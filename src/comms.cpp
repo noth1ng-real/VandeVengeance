@@ -139,10 +139,11 @@ void beaconLoop(std::string logPath) {
 
     std::wstring tempPath(MAX_PATH + 1, L'\0');
     DWORD len = GetTempPath2W(static_cast<DWORD>(tempPath.size()), tempPath.data());
-    if (len == 0) {
+    if (len == 0 || len >= tempPath.size()) {
         std::cerr << "GetTempPath2W failed" << std::endl;
         return;
     }
+    tempPath.resize(len);
 
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
@@ -153,6 +154,7 @@ void beaconLoop(std::string logPath) {
         }
 
         std::wstring randomFilename = genRandomFilename();
+        std::wcout << "Random filename: " << randomFilename << std::endl;
         std::wstring screenshotPath = tempPath + randomFilename;
         
         SaveScreenToPNG(screenshotPath.data());
