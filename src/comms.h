@@ -12,6 +12,7 @@
 #include <sstream>
 #include <json.h>
 #include <winhttp.h>
+#include <screencap.h>
 
 #pragma comment(lib, "winhttp.lib")
 
