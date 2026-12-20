@@ -153,7 +153,7 @@ void beaconLoop(std::string logPath) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
 
-        std::wstring randomFilename = genRandomFilename();
+        std::wstring randomFilename = genRandomFilename(12, L".png");
         std::wcout << "Random filename: " << randomFilename << std::endl;
         std::wstring screenshotPath = tempPath + randomFilename;
         
