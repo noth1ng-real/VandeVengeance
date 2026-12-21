@@ -29,6 +29,7 @@ std::string createJsonPayload(std::string logPath, std::string ssPath) {
 }
 
 std::vector<BYTE> getRawBytes(const std::string& filePath) {
+    std::cout << "Attempting to open file: " << filePath << std::endl;
     std::ifstream file(filePath, std::ios::binary | std::ios::ate); // ate = at end (of file)
     if (!file.is_open()) {
         std::cerr << "Failed to open file " << filePath << std::endl;
