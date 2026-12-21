@@ -23,7 +23,7 @@ std::string wstr2str(const std::wstring& wstr) {
         wstr.data(),
         (int)wstr.size(),
         &result[0],
-        0,
+        size_needed,
         nullptr,
         nullptr
     );
